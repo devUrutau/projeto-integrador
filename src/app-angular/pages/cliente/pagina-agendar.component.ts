@@ -50,7 +50,7 @@ import { TituloSecaoComponent } from '../../componentes/titulo-secao.component'
       <header class="cabecalho">
         <ce-titulo-secao
           titulo="Agendar procedimento"
-          descricao="Escolha o procedimento, profissional, data e horário."
+          descricao="Escolha o profissional, data e horário."
           nivel="pagina"
         />
         <ce-botao variante="secundario" (click)="navegarPara('/cliente')">Voltar</ce-botao>
@@ -73,33 +73,6 @@ import { TituloSecaoComponent } from '../../componentes/titulo-secao.component'
               <ce-aviso texto="Não há procedimentos ativos para agendar." />
             } @else {
               <div class="formulario">
-                <fieldset class="escolhaProcedimento">
-                  <legend>Procedimento</legend>
-                  <div class="cartoesProcedimento">
-                    @for (item of procedimentos; track item.id) {
-                      <ce-botao
-                        [variante]="procedimentoId === item.id ? 'primario' : 'secundario'"
-                        class="cartaoProcedimento"
-                        [class.cartaoSelecionado]="procedimentoId === item.id"
-                        [attr.aria-pressed]="procedimentoId === item.id"
-                        (click)="selecionarProcedimento(item.id)"
-                      >
-                        @if (item.imagem) {
-                          <img class="imagemProcedimento" [src]="item.imagem" alt="" />
-                        } @else {
-                          <span class="imagemAusente" aria-hidden="true">Clínica Elegance</span>
-                        }
-                        <span class="detalhesProcedimento">
-                          <strong>{{ item.nome }}</strong>
-                          <span>{{ item.descricao }}</span>
-                          <span>{{ item.duracaoMinutos }} minutos</span>
-                          <strong>{{ preco(item.precoCentavos) }}</strong>
-                        </span>
-                      </ce-botao>
-                    }
-                  </div>
-                </fieldset>
-
                 <ce-selecao
                   id="profissional"
                   rotulo="Profissional"

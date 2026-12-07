@@ -63,9 +63,9 @@
 .miniatura,
 .miniaturaVazia {
   width: 100%;
-  max-width: 12rem;
   min-width: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
+  min-height: 180px;
   overflow: hidden;
   border-radius: var(--raio-pequeno);
   object-fit: cover;

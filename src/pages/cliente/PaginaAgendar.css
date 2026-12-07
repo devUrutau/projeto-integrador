@@ -59,7 +59,8 @@
 .imagemAusente {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
+  min-height: 200px;
   object-fit: cover;
   background: linear-gradient(135deg, var(--azul-claro), var(--champanhe-claro));
 }
